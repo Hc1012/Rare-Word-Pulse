@@ -1,0 +1,16 @@
+{
+  ".gitignore": "f1bb8745e827993437963d477a5ee256ca6a098946da514125ce8c0373fc0b51",
+  "README.md": "ef1aff66b08825375ed5552050e3d969612744bccfe4f8da2716a237e38b3a75",
+  "Rare_Word_Pulse_Case_Study.pdf": "78e5684e4cd896e53c13c9b6c02cce1ebc0725e24aa8e3427092546b00cbbd62",
+  "analysis.json": "8a4a8cc188589619483083250a64c418e34374fab20c590a9d0b2c3665663ab3",
+  "make_linkedin_figure.py": "2176722041048aece4ce06bc2268b3493b7f183b140633ddca09e8af7116cb08",
+  "protocol.json": "1f369e73e5b1405e41fdc338ca418a2f1e7122ec55cab944bb40e3dc47f9fa26",
+  "provenance.json": "a6835ebfc858e7026541cad2f6125fb54f3d2c35275075c9dbd40ed7a52fe778",
+  "rare_word_learning_curves.png": "be0770e2e4fbda45f9e6350cfc4223b52c40fcbe75735179e9a13c095ab5b892",
+  "rare_word_linkedin.png": "c8bf231c3eaf2c6bc10f71847328f1d85f2212cbe85ed84f5796e1f23665448e",
+  "raw_scores.npz": "5b78dd59f3c81e1c9780c954e76b1b08f2a488732f07528c4b720c1e83727b12",
+  "reproduce.py": "f1d7515dda06d278bc42b9dfd3a2957047cd3bbd183ea7fe0e971c8d58e81e07",
+  "requirements.txt": "4c40934e438ae009a1eb0b5a9322cce029fba6ca1af6e314c088c1957cee0c04",
+  "run_summary.json": "69f3bf5a57bb2ebd6de7c5d5bded9e22194dc3bc611798d9accdc28293398f21",
+  "verification.json": "1a285bf020b801bdcd5b53549aff0e190f3386753cec460661db152f986afcce"
+}
