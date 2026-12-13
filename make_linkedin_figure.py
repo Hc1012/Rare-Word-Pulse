@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
-    arm = json.loads((ROOT / "analysis.json").read_text())["arms"]["lr_5e5"]
+    arm = json.loads((ROOT / "analysis.json").read_text(encoding='utf-8'))["arms"]["lr_5e5"]
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 14})
     fig = plt.figure(figsize=(9, 9), dpi=160, facecolor="#f8fafb")
     ink, muted = "#152d40", "#506274"
@@ -52,7 +52,7 @@ def main():
     ax.legend(loc="upper left", ncol=2, bbox_to_anchor=(-.065, 1.17),
               frameon=False, fontsize=13, handlelength=2.2, columnspacing=1.3)
 
-    fig.text(.085, .268, "A persistent context-specific gain was not resolved.",
+    fig.text(.085, .268, "The word’s score rose in both contexts.",
              fontsize=16.5, weight="bold", color=ink)
     result = arm["components"]["context"]
     lo, hi = result["ci95_nats"]

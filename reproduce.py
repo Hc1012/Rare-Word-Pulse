@@ -1,6 +1,7 @@
 """Rebuild the saved-run analysis, table and figure on CPU. No model or network."""
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -8,9 +9,6 @@ from pathlib import Path
 import sys
 import time
 
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
@@ -20,7 +18,7 @@ N_BOOT = 10_000
 BOOT_SEED = 2026110608
 
 def load_json(p):
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding='utf-8'))
 
 def ci(values, indices):
     means = values[indices].mean(axis=1)
@@ -28,8 +26,11 @@ def ci(values, indices):
             'ci95_nats':np.quantile(means,[.025,.975]).tolist()}
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true",
+                        help="Verify the saved numbers with NumPy only, without writing any files")
+    args = parser.parse_args()
     started = time.perf_counter()
-    OUT.mkdir(exist_ok=True)
     data = np.load(ROOT/'raw_scores.npz', allow_pickle=False)
     raw = data['scores']
     offsets = data['offsets']
@@ -94,6 +95,22 @@ def main():
                'x_star_nats':saved['x_star_nats'],
                'advance_chase':summaries['context']['ci95_nats'][0]>0}
     assert summary['advance_chase'] == target['gate']['advance_chase'] == False
+    if args.check:
+        print(json.dumps({
+            'status': 'PASS',
+            'numeric_comparisons': int(comparisons),
+            'maximum_absolute_difference': maximum_difference,
+            'pairs': len(raw),
+            'context': summaries['context'],
+            'advance_chase': summary['advance_chase'],
+        }, indent=2))
+        return
+
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    OUT.mkdir(exist_ok=True)
     (OUT/'recomputed_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     with (OUT/'results_table.csv').open('w',newline='') as f:
         writer=csv.writer(f)

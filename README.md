@@ -1,14 +1,14 @@
-# What does one exposure teach a language model?
+# Rare Word Pulse
 
-An experiment by Joseph Chames.
+**Joseph Chames** · Language model learning · One controlled training run
 
-I wanted to find out whether a small language model learns how to use a rare word after seeing it once. My original plan was to measure how quickly that knowledge faded. First, I needed to check that there was something to forget.
+**Does seeing a rare word once help a model tell where it belongs?**
 
-I continued training a public 98M-parameter BabyLM model and introduced 200 rare words once each. Another 200 matched words were not introduced and served as controls.
+I introduced 200 rare words once each during continued training of a 98M-parameter BabyLM model. Another 200 matched words served as controls. Scores rose in sentences where a word fit and almost as much in sentences where it did not.
 
-The exposed words became more likely in the test sentences where they fit. They also became more likely, by almost the same amount, in sentences where they did not fit. The experiment did not establish a lasting improvement in telling those contexts apart.
+The estimated difference was **+0.021 nats** with a 95% interval from **−0.068 to +0.106**. The interval includes zero. The experiment did not meet the preselected condition for a longer forgetting test, so I stopped before that run.
 
-That failed the rule I had set for moving on to a longer forgetting test, so I stopped there.
+[Read the three-page case study](Rare_Word_Pulse_Case_Study.pdf) · [Check the numbers](#run-the-analysis-yourself) · [See the protocol](protocol.json)
 
 ![Word-score changes after a single exposure](rare_word_linkedin.png)
 
@@ -22,7 +22,7 @@ These are changes relative to the matched controls, averaged over updates 10–5
 | Mismatched context | +0.312 | [+0.209, +0.415] |
 | Difference between the two | +0.021 | [−0.068, +0.106] |
 
-The interval for the difference includes zero. This does not prove that nothing was learned. It means this run did not provide clear evidence of the persistent contextual gain needed for the next experiment.
+The contrast uses paired observations before rounding. Subtracting the two rounded entries can therefore differ by 0.001. The interval describes uncertainty across word pairs in this run. It leaves both positive and negative effects plausible.
 
 The [full figure](rare_word_learning_curves.png) also includes scores from the exposure excerpts. The [short report](Rare_Word_Pulse_Case_Study.pdf) covers the design and additional checks.
 
@@ -34,7 +34,9 @@ An early comparison also mixed word frequency with tokenizer length. That thresh
 
 ## Run the analysis yourself
 
-Use Python 3.11 or later:
+Use Python 3.11 or later. With NumPy installed, `python reproduce.py --check` verifies the saved analysis directly against [the raw scores](raw_scores.npz) without creating files or importing a plotting library. The output includes the number of values compared, the largest absolute difference and the original stopping decision.
+
+For the full tables and plots, use a fresh environment and run the following commands.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -42,7 +44,7 @@ python reproduce.py
 python make_linkedin_figure.py
 ```
 
-The first script rebuilds the statistics from `raw_scores.npz`, checks them against `analysis.json`, and saves the detailed figure and tables in `figures/`. The second rebuilds the chart above.
+The first script rebuilds the statistics from `raw_scores.npz`, checks them against `analysis.json`, and saves the detailed figure and tables in `figures/`. The second plots the same two curves and intervals as the overview above using Matplotlib. Typography and spacing may differ.
 
 After installing dependencies, this takes seconds on CPU. No model download or GPU is needed. It reproduces the saved experiment’s analysis, not its training run. The frozen settings are in [protocol.json](protocol.json), and [provenance.json](provenance.json) records the source revisions and hashes.
 
@@ -53,6 +55,10 @@ There was one completed run at a low learning rate (`5e-5`), with one exposure p
 The intervals resample word pairs, not independent training runs. Most words had only one distinct appropriate context. Absence was checked in the continuation text, not across all of the model’s earlier training. Long-term forgetting was never tested.
 
 The successful run took 7.1 minutes, estimated at 0.795 Colab units. That excludes the earlier profile, setup, idle time and the rest of the research project.
+
+## File integrity
+
+[SHA256SUMS.json](SHA256SUMS.json) covers the files in this revision. The [original checksum list](https://github.com/Hc1012/Rare-Word-Pulse/blob/0771c62a36310f77f603cbe18a2dcc6eb283bb2f/SHA256SUMS.json) records the earlier release. The raw scores, protocol, saved analysis and original verification record are unchanged.
 
 ## Sources
 
